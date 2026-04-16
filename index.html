@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal CNH 2026 | Assessoria Especializada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=Syncopate:wght@700&display=swap');
+        
+        :root {
+            --safety-yellow: #ffd700;
+            --bright-yellow: #ffea00;
+            --action-green: #22c55e;
+            --dark-green: #16a34a;
+            --carbon: #0a0a05;
+            --deep-black: #050503;
+            --grid-line: rgba(255, 215, 0, 0.07);
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--carbon);
+            color: #ffffff;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Fundo Dinâmico */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top right, #1a1a00 0%, var(--carbon) 80%);
+            z-index: 1;
+        }
+
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 2;
+            mask-image: radial-gradient(circle at center, black, transparent 95%);
+        }
+
+        /* Card Neo-Industrial */
+        .portal-card {
+            background: rgba(10, 10, 5, 0.92);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.25);
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(255, 215, 0, 0.03);
+            position: relative;
+            z-index: 10;
+        }
+
+        .card-accent {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--safety-yellow), transparent);
+        }
+
+        /* Botão de Alta Performance */
+        .btn-green-glow {
+            background: linear-gradient(135deg, var(--action-green), var(--dark-green));
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 25px rgba(22, 163, 74, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-green-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 45px rgba(34, 197, 94, 0.4);
+            filter: brightness(1.15);
+        }
+
+        .yellow-text-glow {
+            color: var(--safety-yellow);
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+
+        .font-syncopate {
+            font-family: 'Syncopate', sans-serif;
+        }
+
+        .scanline {
+            width: 100%;
+            height: 15px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 215, 0, 0.04), transparent);
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: scan 8s linear infinite;
+            z-index: 11;
+            pointer-events: none;
+        }
+
+        @keyframes scan {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+    </style>
+</head>
+<body class="p-4 md:p-6">
+
+    <div class="bg-layer"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="max-w-xl w-full">
+        <!-- Header Técnico Principal -->
+        <div class="flex flex-col items-center mb-6 relative z-10 fade-in">
+            <div class="w-20 h-20 mb-5 flex items-center justify-center rounded-3xl border border-yellow-500/40 bg-yellow-500/10 backdrop-blur-xl shadow-[0_0_30px_rgba(255,215,0,0.1)]">
+                <svg class="w-10 h-10 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+            </div>
+            <div class="px-6 py-2 bg-yellow-500 text-black rounded-full uppercase text-[11px] tracking-[0.25em] font-black shadow-lg shadow-yellow-500/20">
+                Inscrição Habilitação Gratuita
+            </div>
+        </div>
+
+        <!-- Card Principal -->
+        <div class="portal-card rounded-[2.5rem] p-8 md:p-12 text-center overflow-hidden fade-in delay-1">
+            <div class="card-accent"></div>
+            <div class="scanline"></div>
+
+            <div class="mb-8">
+                <p class="font-syncopate text-[10px] tracking-[0.4em] text-yellow-500/80 mb-3 uppercase">
+                    Sistema Oficial 2026
+                </p>
+                <h1 class="text-3xl md:text-5xl font-syncopate font-bold leading-tight uppercase tracking-tighter">
+                    Assessoria CNH <br> <span class="yellow-text-glow">Para Você</span>
+                </h1>
+            </div>
+
+            <!-- Content Area -->
+            <div class="space-y-6">
+                <div class="p-6 bg-yellow-500/5 border border-yellow-500/15 rounded-3xl text-left relative overflow-hidden">
+                    <p class="text-white/80 text-sm md:text-base font-light leading-relaxed mb-4">
+                        <span class="text-yellow-500 font-bold block mb-2 text-lg">CNH vencendo? Renove hoje pelo telemóvel!</span>
+                        Aceda agora e livre-se das filas. O nosso processo é <span class="text-white font-bold underline decoration-yellow-500/50">100% online</span>. Tenha suporte prático para ativar a sua CNH digital e resolver pendências com rapidez.
+                    </p>
+                    <div class="flex items-center gap-2 text-green-500 text-[10px] font-bold uppercase tracking-widest bg-green-500/5 w-fit px-3 py-1 rounded-lg border border-green-500/20">
+                        <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                        Vagas de Assessoria Ativas
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <a href="https://cnh-brasil2026.netlify.app/" 
+                       id="mainAction"
+                       class="btn-green-glow w-full py-7 rounded-2xl flex items-center justify-center no-underline text-white font-black text-xl md:text-2xl uppercase tracking-[0.15em]">
+                        ACEDER JÁ
+                    </a>
+                    <p class="text-[10px] text-white/40 uppercase tracking-widest leading-relaxed font-bold">
+                        Saiba seu direito à habilitação sem pegar filas
+                    </p>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="grid grid-cols-3 gap-2 pt-6 border-t border-white/5">
+                    <div class="flex flex-col items-center">
+                        <span class="text-[8px] font-bold uppercase tracking-widest text-white/30 mb-1">Processo</span>
+                        <span class="text-[10px] font-bold text-green-500">DIGITAL</span>
+                    </div>
+                    <div class="flex flex-col items-center border-x border-white/5">
+                        <span class="text-[8px] font-bold uppercase tracking-widest text-white/30 mb-1">Acesso</span>
+                        <span class="text-[10px] font-bold text-white uppercase">Mobile</span>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <span class="text-[8px] font-bold uppercase tracking-widest text-white/30 mb-1">Fila</span>
+                        <span class="text-[10px] font-bold text-red-500 uppercase">Eliminada</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center relative z-10 opacity-40">
+            <p class="text-[9px] font-bold uppercase tracking-[0.5em] text-yellow-500/60 leading-loose">
+                Suporte de Condutores Digital &copy; 2026 <br> 
+                <span class="text-[8px]">Inscrição Habilitação Gratuita Ativa</span>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('mainAction');
+        btn.addEventListener('click', function() {
+            this.innerHTML = '<span class="animate-pulse tracking-widest">A CONECTAR...</span>';
+            this.style.filter = 'grayscale(0.3)';
+            this.style.pointerEvents = 'none';
+        });
+    </script>
+</body>
+</html>
